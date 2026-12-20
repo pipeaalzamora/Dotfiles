@@ -8,7 +8,7 @@ scan_timeout = 30
 
 # Formato del prompt
 format = """
-[╭─](bold blue)$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$java$docker_context$kubernetes$cmd_duration
+[╭─](bold blue)$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$java$docker_context$kubernetes$terraform$aws$cmd_duration
 [╰─](bold blue)$character"""
 
 # Carácter del prompt
@@ -65,7 +65,7 @@ deleted = '✘${count}'
 [python]
 symbol = ' '
 style = 'bold green'
-format = 'con [${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)'
+format = 'con [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
 
 # Node.js
 [nodejs]
@@ -128,13 +128,13 @@ style = 'bold yellow'
 [memory_usage]
 disabled = false
 threshold = 70
-symbol = ' '
+symbol = '󰍛 '
 style = 'bold dimmed red'
 format = 'usando [$symbol${ram}( | ${swap})]($style) '
 
 # AWS
 [aws]
-symbol = "  "
+symbol = " "
 style = "bold yellow"
 format = 'con [$symbol($profile )]($style)'
 disabled = false
@@ -150,7 +150,7 @@ disabled = false
 [kubernetes]
 symbol = "☸ "
 style = "bold blue"
-format = 'con [$symbol$context( \\($namespace\\))]($style) '
+format = 'con [$symbol$context( \($namespace\))]($style) '
 disabled = false
 
 # Package
@@ -164,7 +164,7 @@ disabled = false
 [container]
 symbol = "⬢ "
 style = "bold red"
-format = '[$symbol \\[$name\\]]($style) '
+format = '[$symbol \[$name\]]($style) '
 
 # Paleta Catppuccin Mocha
 palette = "catppuccin_mocha"

@@ -26,7 +26,9 @@ is_installed() {
 }
 
 is_deb_installed() {
-    dpkg -s "$1" &>/dev/null 2>&1
+    local status
+    status=$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null || true)
+    [[ "$status" == "install ok installed" ]]
 }
 
 # ==============================================================================
@@ -69,11 +71,11 @@ install_apt_packages() {
 
     if [[ ${#to_install[@]} -gt 0 ]]; then
         log "Instalando ${#to_install[@]} paquetes de $category vía APT..."
-        if ! sudo apt install -y "${to_install[@]}"; then
+        if ! sudo env DEBIAN_FRONTEND=noninteractive apt install -y "${to_install[@]}"; then
             warn "Instalación en lote falló; intentando individualmente..."
             for pkg in "${to_install[@]}"; do
                 if ! is_deb_installed "$pkg"; then
-                    sudo apt install -y "$pkg" 2>/dev/null || warn "No se pudo instalar $pkg (paquete opcional u omitido)."
+                    sudo env DEBIAN_FRONTEND=noninteractive apt install -y "$pkg" 2>/dev/null || warn "No se pudo instalar $pkg (paquete opcional u omitido)."
                 fi
             done
         fi

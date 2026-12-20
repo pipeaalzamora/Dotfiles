@@ -111,7 +111,7 @@ Para no exponer credenciales en repositorios Git, tus dotfiles leen automáticam
 
 Copia la plantilla y define tus claves:
 ```bash
-cp ~/.dotfiles_backup/.. ~/.zshrc.local   # O edita ~/.zshrc.local directamente
+cp ~/Dotfiles/.zshrc.local.example ~/.zshrc.local
 nano ~/.zshrc.local
 ```
 

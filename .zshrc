@@ -7,7 +7,7 @@ export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export PATH="$HOME/.local/bin:$DOTFILES_DIR/bin:$PATH"
 
-# Compatibilidad de nombres en Ubuntu, Debian, Arch y otras distribuciones.
+# Compatibilidad de nombres de binarios en Ubuntu.
 if command -v bat >/dev/null 2>&1; then
     BAT_CMD="bat"
 elif command -v batcat >/dev/null 2>&1; then

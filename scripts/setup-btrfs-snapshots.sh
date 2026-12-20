@@ -150,15 +150,10 @@ print_info "Habilitando temporizadores de limpieza y mantenimiento de Snapper...
 sudo systemctl enable --now snapper-timeline.timer
 sudo systemctl enable --now snapper-cleanup.timer
 
-# 7. Integración con el menú de arranque (solo GRUB)
-if [ "$BOOTLOADER" = "grub" ]; then
-    print_info "Habilitando servicio daemon de grub-btrfs..."
-    sudo systemctl enable --now grub-btrfsd.service || sudo systemctl enable --now grub-btrfs.path || true
-
-    print_info "Actualizando menú de arranque de GRUB con los snapshots actuales..."
-    if [ -f /boot/grub/grub.cfg ]; then
-        sudo grub-mkconfig -o /boot/grub/grub.cfg
-    fi
+# 7. Integración con el menú de arranque (solo si grub-btrfs está disponible en Ubuntu)
+if [ "$BOOTLOADER" = "grub" ] && command -v update-grub &>/dev/null; then
+    print_info "Actualizando menú de arranque de GRUB..."
+    sudo update-grub || true
 fi
 
 print_header "¡Snapshots de Btrfs Configurados Exitosamente!"
