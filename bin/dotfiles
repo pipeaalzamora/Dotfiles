@@ -104,7 +104,7 @@ case "$cmd" in
                 log_info "$label (fdfind): instalado ($(command -v fdfind))"
             else
                 log_warn "$label ($binary): NO instalado"
-                ((missing++))
+                missing=$((missing + 1))
             fi
         done
         if [[ $missing -eq 0 ]]; then
