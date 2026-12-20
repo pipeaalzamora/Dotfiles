@@ -13,7 +13,6 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-*~
 .project
 .settings/
 .classpath

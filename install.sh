@@ -122,7 +122,7 @@ fi
 print_header "FASE 1: Creando Enlaces Simbólicos"
 
 # Archivos raíz
-ROOT_FILES=(.zshrc .zprofile .gitconfig .gitignore_global .editorconfig .tool-versions .bashrc .ripgreprc)
+ROOT_FILES=(.zshrc .zprofile .gitconfig .gitignore_global .editorconfig .bashrc .ripgreprc)
 
 print_info "Archivos de configuración raíz:"
 for file in "${ROOT_FILES[@]}"; do
