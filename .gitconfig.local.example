@@ -1,0 +1,6 @@
+# ~/.gitconfig.local — Identidad personal de Git (no versionada)
+# Copia este archivo a ~/.gitconfig.local y completa tus datos.
+
+[user]
+	name = Tu Nombre
+	email = tu@email.com

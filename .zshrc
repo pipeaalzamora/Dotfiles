@@ -4,7 +4,7 @@
 
 export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dotfiles}"
 export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
-export PATH="$HOME/.local/bin:$HOME/Dotfiles/bin:$PATH"
+export PATH="$HOME/.local/bin:$DOTFILES_DIR/bin:$PATH"
 
 # Compatibilidad de nombres en Ubuntu, Debian, Arch y otras distribuciones.
 if command -v bat >/dev/null 2>&1; then
@@ -345,23 +345,6 @@ if [[ -f "$LAST_UPDATE_FILE" ]]; then
 fi
 $_needs_update && echo "💡 Llevas más de un día sin actualizar. Ejecuta: upd"
 unset _needs_update _last _now
-
-alias krestart='systemctl --user restart plasma-plasmashell.service'
-alias kwin-reload='command -v qdbus &>/dev/null && qdbus org.kde.KWin /KWin reconfigure'
-
-dots-export-kde() {
-    local target_dir="${DOTFILES_DIR}/.config"
-    mkdir -p "$target_dir/Kvantum" "$target_dir/environment.d"
-    [ -f "$HOME/.config/kdeglobals" ] && cp "$HOME/.config/kdeglobals" "$target_dir/"
-    [ -f "$HOME/.config/kglobalshortcutsrc" ] && cp "$HOME/.config/kglobalshortcutsrc" "$target_dir/"
-    [ -f "$HOME/.config/kwinrc" ] && cp "$HOME/.config/kwinrc" "$target_dir/"
-    [ -f "$HOME/.config/Kvantum/kvantum.kvconfig" ] && cp "$HOME/.config/Kvantum/kvantum.kvconfig" "$target_dir/Kvantum/"
-    [ -f "$HOME/.config/environment.d/qt.conf" ] && cp "$HOME/.config/environment.d/qt.conf" "$target_dir/environment.d/"
-    echo "✅ Configuraciones de KDE Plasma exportadas a $target_dir"
-}
-
-# Herramientas útiles
-# (Sin alias, ya no hay scripts de personalización)
 
 # Configuración personal no versionada
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

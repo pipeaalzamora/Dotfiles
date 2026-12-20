@@ -6,6 +6,13 @@
 
 set -euo pipefail
 
+AUTO_YES=false
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes) AUTO_YES=true ;;
+    esac
+done
+
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
 
@@ -46,6 +53,10 @@ ask_yes_no() {
     local prompt="$1"
     local default="${2:-y}"
     local answer
+
+    if [ "$AUTO_YES" = true ]; then
+        return 0
+    fi
     
     while true; do
         read -r -p "$(echo -e "${YELLOW}?${NC} $prompt [S/n]: ")" answer
@@ -149,9 +160,9 @@ command -v papyrus &>/dev/null && CONFIG_ITEMS+=(papyrus)
 # Directorio de temas / extensiones Zsh
 [ -d "$DOTFILES_DIR/.config/.zsh" ] && CONFIG_ITEMS+=(.zsh)
 
-# KDE y GTK
-if pgrep -x plasmashell > /dev/null 2>&1 || [ -d "/usr/share/plasma" ] || [ -d "$HOME/.config/kdeglobals" ]; then
-    CONFIG_ITEMS+=(kdeglobals kglobalshortcutsrc kwinrc Kvantum gtk-3.0 gtk-4.0 rofi)
+# GTK / Rofi (si están presentes)
+if [ -d "$HOME/.config/gtk-3.0" ] || command -v rofi &>/dev/null; then
+    CONFIG_ITEMS+=(gtk-3.0 gtk-4.0 rofi)
 fi
 
 for item in "${CONFIG_ITEMS[@]}"; do
@@ -213,6 +224,13 @@ if [ -d "$DOTFILES_DIR/.githooks" ]; then
     print_success "Git hooks activados"
 fi
 
+# .gitconfig.local
+if [ ! -f "$HOME/.gitconfig.local" ] && [ -f "$DOTFILES_DIR/.gitconfig.local.example" ]; then
+    print_info "Creando ~/.gitconfig.local personalizado..."
+    cp "$DOTFILES_DIR/.gitconfig.local.example" "$HOME/.gitconfig.local"
+    print_success "Creado: ~/.gitconfig.local (edítalo con tu nombre y email)"
+fi
+
 # .zshrc.local
 if [ ! -f "$HOME/.zshrc.local" ] && [ -f "$DOTFILES_DIR/.zshrc.local.example" ]; then
     print_info "Creando ~/.zshrc.local personalizado..."
@@ -226,12 +244,6 @@ fi
 
 echo ""
 print_header "FASE 3: Configuración Adicional (Opcional)"
-
-if ask_yes_no "¿Deseas configurar KDE Plasma 6 con Catppuccin?"; then
-    if [ -f "$DOTFILES_DIR/scripts/setup-kde.sh" ]; then
-        bash "$DOTFILES_DIR/scripts/setup-kde.sh"
-    fi
-fi
 
 if ask_yes_no "¿Deseas instalar los programas recomendados para Ubuntu (Fullstack, IA, DevOps)?"; then
     if [ -f "$DOTFILES_DIR/scripts/install-programs.sh" ]; then
@@ -278,7 +290,7 @@ echo "  3️⃣  Explora los comandos disponibles:"
 echo "     ${CYAN}dotfiles help${NC}"
 echo ""
 echo "  4️⃣  Lee la documentación completa:"
-echo "     ${CYAN}cat $DOTFILES_DIR/DOTFILES_CLI.md${NC}"
+echo "     ${CYAN}cat $DOTFILES_DIR/README.md${NC}"
 echo ""
 
 print_success "¡Tu entorno está configurado! 🚀"

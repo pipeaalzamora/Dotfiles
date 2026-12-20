@@ -5,7 +5,8 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-export PATH="$HOME/.local/bin:$HOME/Dotfiles/bin:$PATH"
+export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dotfiles}"
+export PATH="$HOME/.local/bin:$DOTFILES_DIR/bin:$PATH"
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'

@@ -26,9 +26,11 @@ cd ~/Dotfiles
 ### Paso 3: Ejecutar el instalador principal
 ```bash
 chmod +x install.sh
-./install.sh
+./install.sh        # Interactivo
+# o modo desatendido:
+./install.sh --yes
 ```
-*El script creará automáticamente los enlaces simbólicos hacia tu `$HOME`, respaldará configuraciones existentes, resolverá la compatibilidad de binarios en Ubuntu (`batcat` → `bat`, `fdfind` → `fd`) y te preguntará si deseas instalar todos los programas recomendados.*
+*El script creará automáticamente los enlaces simbólicos hacia tu `$HOME`, respaldará configuraciones existentes, generará `~/.gitconfig.local` para tu identidad personal, resolverá la compatibilidad de binarios en Ubuntu (`batcat` → `bat`, `fdfind` → `fd`) y te preguntará si deseas instalar todos los programas recomendados.*
 
 ### Paso 4: Recargar la terminal
 ```bash

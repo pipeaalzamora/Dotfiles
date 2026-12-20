@@ -152,6 +152,30 @@ install_lazydocker() {
     curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash 2>/dev/null || warn "No se pudo instalar lazydocker"
 }
 
+# kubectl (Kubernetes CLI)
+install_kubectl() {
+    if is_installed kubectl; then
+        info "kubectl ya está instalado."
+        return 0
+    fi
+    if is_installed snap; then
+        log "Instalando kubectl vía Snap..."
+        sudo snap install kubectl --classic 2>/dev/null || warn "No se pudo instalar kubectl vía Snap."
+    fi
+}
+
+# helm (Kubernetes Package Manager)
+install_helm() {
+    if is_installed helm; then
+        info "helm ya está instalado."
+        return 0
+    fi
+    if is_installed snap; then
+        log "Instalando helm vía Snap..."
+        sudo snap install helm --classic 2>/dev/null || warn "No se pudo instalar helm vía Snap."
+    fi
+}
+
 # k9s (Kubernetes TUI)
 install_k9s() {
     if is_installed k9s; then
@@ -372,7 +396,7 @@ main() {
 
     # 3. DevOps & Cloud
     install_apt_packages "DevOps Suite" \
-        docker.io "$docker_compose_pkg" kubectx
+        docker.io "$docker_compose_pkg" kubectx gh
 
     # 4. AI Engineering, Python & GPU
     install_apt_packages "AI Engineering, Python & GPU" \
@@ -393,6 +417,8 @@ main() {
     install_zed
     install_lazygit
     install_lazydocker
+    install_kubectl
+    install_helm
     install_k9s
     install_uv
     install_ollama

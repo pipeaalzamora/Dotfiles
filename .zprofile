@@ -12,7 +12,7 @@ unset LC_ALL
 export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dotfiles}"
 
 # Agregar bin de dotfiles al PATH
-export PATH="$HOME/Dotfiles/bin:$PATH"
+export PATH="$DOTFILES_DIR/bin:$PATH"
 
 # Directorios locales de usuario
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"

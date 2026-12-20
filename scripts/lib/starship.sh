@@ -22,16 +22,7 @@ install_starship() {
         fi
     fi
     
-    # Método 2: Usando Homebrew (macOS/Linux)
-    if command -v brew &> /dev/null; then
-        brew install starship
-        if [ $? -eq 0 ]; then
-            log "Starship instalado correctamente con Homebrew"
-            return 0
-        fi
-    fi
-    
-    # Método 3: Usando Cargo (si Rust está disponible)
+    # Método 2: Usando Cargo (si Rust está disponible)
     if command -v cargo &> /dev/null; then
         cargo install starship
         if [ $? -eq 0 ]; then

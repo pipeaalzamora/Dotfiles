@@ -51,12 +51,20 @@ case "$cmd" in
         fi
         ;;
     git)
-        if [[ -f "${SCRIPT_DIR}/configure-git.sh" ]]; then
-            "${SCRIPT_DIR}/configure-git.sh" "$@"
-        else
-            log_error "Módulo de configuración de Git no encontrado."
-            exit 1
+        log_step "Configurando identidad local de Git (~/.gitconfig.local)"
+        if [[ ! -f "${HOME}/.gitconfig.local" && -f "${SCRIPT_DIR}/.gitconfig.local.example" ]]; then
+            cp "${SCRIPT_DIR}/.gitconfig.local.example" "${HOME}/.gitconfig.local"
+            log_info "Creado ~/.gitconfig.local desde la plantilla."
         fi
+        read -rp "Nombre de Git: " git_name
+        read -rp "Email de Git: " git_email
+        if [[ -n "$git_name" ]]; then
+            git config --file "${HOME}/.gitconfig.local" user.name "$git_name"
+        fi
+        if [[ -n "$git_email" ]]; then
+            git config --file "${HOME}/.gitconfig.local" user.email "$git_email"
+        fi
+        log_info "Identidad guardada en ~/.gitconfig.local"
         ;;
     system)
         log_step "Configuración de Btrfs (si aplica)"

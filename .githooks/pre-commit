@@ -8,7 +8,7 @@ set -e
 
 echo "🔍 Validando sintaxis de scripts antes del commit..."
 
-SCRIPTS=(install.sh scripts/*)
+SCRIPTS=(install.sh bin/dotfiles scripts/* scripts/lib/*.sh)
 
 # Verificar sintaxis básica de bash
 for script in "${SCRIPTS[@]}"; do
@@ -24,7 +24,10 @@ done
 if command -v shellcheck &>/dev/null; then
     for script in "${SCRIPTS[@]}"; do
         if [ -f "$script" ] && [[ "$script" != *.md && "$script" != *.knsv ]]; then
-            shellcheck -x -e SC1090,SC1091 "$script" || true
+            shellcheck --severity=warning -x -e SC1090,SC1091 "$script" || {
+                echo "❌ ShellCheck detectó advertencias/errores en: $script"
+                exit 1
+            }
         fi
     done
 fi

@@ -1,6 +1,5 @@
-[user]
-	name = pipeaalzamora
-	email = pipeaalzamora@gmail.com
+[include]
+	path = ~/.gitconfig.local
 
 [core]
 	editor = nvim
