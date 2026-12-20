@@ -122,7 +122,7 @@ fi
 print_header "FASE 1: Creando Enlaces Simbólicos"
 
 # Archivos raíz
-ROOT_FILES=(.zshrc .zprofile .gitconfig .gitignore_global .editorconfig .tool-versions .bashrc)
+ROOT_FILES=(.zshrc .zprofile .gitconfig .gitignore_global .editorconfig .tool-versions .bashrc .ripgreprc)
 
 print_info "Archivos de configuración raíz:"
 for file in "${ROOT_FILES[@]}"; do
@@ -131,56 +131,64 @@ for file in "${ROOT_FILES[@]}"; do
     fi
 done
 
-echo ""
-print_info "Configuraciones en ~/.config:"
+link_config_items() {
+    echo ""
+    print_info "Configuraciones en ~/.config:"
 
-# Archivos .config
-mkdir -p "$HOME/.config"
+    mkdir -p "$HOME/.config"
 
-CONFIG_ITEMS=(starship.toml fontconfig environment.d)
+    local CONFIG_ITEMS=(starship.toml fontconfig)
 
-# Detecta qué herramientas están instaladas
-command -v kitty &>/dev/null && CONFIG_ITEMS+=(kitty)
-command -v nvim &>/dev/null && CONFIG_ITEMS+=(nvim)
-command -v lazygit &>/dev/null && CONFIG_ITEMS+=(lazygit)
-command -v btop &>/dev/null && CONFIG_ITEMS+=(btop)
-command -v lsd &>/dev/null && CONFIG_ITEMS+=(lsd)
-(command -v bat &>/dev/null || command -v batcat &>/dev/null) && CONFIG_ITEMS+=(bat)
-(command -v fd &>/dev/null || command -v fdfind &>/dev/null) && CONFIG_ITEMS+=(fd)
-command -v fastfetch &>/dev/null && CONFIG_ITEMS+=(fastfetch)
-command -v yazi &>/dev/null && CONFIG_ITEMS+=(yazi)
-command -v zathura &>/dev/null && CONFIG_ITEMS+=(zathura)
-command -v zellij &>/dev/null && CONFIG_ITEMS+=(zellij)
-command -v cava &>/dev/null && CONFIG_ITEMS+=(cava)
-command -v yt-dlp &>/dev/null && CONFIG_ITEMS+=(yt-dlp)
-command -v easyeffects &>/dev/null && CONFIG_ITEMS+=(easyeffects)
-command -v gram &>/dev/null && CONFIG_ITEMS+=(gram)
-command -v papyrus &>/dev/null && CONFIG_ITEMS+=(papyrus)
+    # Detecta qué herramientas están instaladas
+    command -v kitty &>/dev/null && CONFIG_ITEMS+=(kitty)
+    command -v nvim &>/dev/null && CONFIG_ITEMS+=(nvim)
+    command -v lazygit &>/dev/null && CONFIG_ITEMS+=(lazygit)
+    command -v btop &>/dev/null && CONFIG_ITEMS+=(btop)
+    command -v lsd &>/dev/null && CONFIG_ITEMS+=(lsd)
+    (command -v bat &>/dev/null || command -v batcat &>/dev/null) && CONFIG_ITEMS+=(bat)
+    (command -v fd &>/dev/null || command -v fdfind &>/dev/null) && CONFIG_ITEMS+=(fd)
+    command -v fastfetch &>/dev/null && CONFIG_ITEMS+=(fastfetch)
+    command -v yazi &>/dev/null && CONFIG_ITEMS+=(yazi)
+    command -v zathura &>/dev/null && CONFIG_ITEMS+=(zathura)
+    command -v zellij &>/dev/null && CONFIG_ITEMS+=(zellij)
+    command -v cava &>/dev/null && CONFIG_ITEMS+=(cava)
+    command -v yt-dlp &>/dev/null && CONFIG_ITEMS+=(yt-dlp)
+    command -v easyeffects &>/dev/null && CONFIG_ITEMS+=(easyeffects)
+    command -v gram &>/dev/null && CONFIG_ITEMS+=(gram)
+    command -v papyrus &>/dev/null && CONFIG_ITEMS+=(papyrus)
 
-# Directorio de temas / extensiones Zsh
-[ -d "$DOTFILES_DIR/.config/.zsh" ] && CONFIG_ITEMS+=(.zsh)
+    # Directorio de temas / extensiones Zsh
+    [ -d "$DOTFILES_DIR/.config/.zsh" ] && CONFIG_ITEMS+=(.zsh)
 
-# GTK / Rofi (si están presentes)
-if [ -d "$HOME/.config/gtk-3.0" ] || command -v rofi &>/dev/null; then
-    CONFIG_ITEMS+=(gtk-3.0 gtk-4.0 rofi)
-fi
-
-for item in "${CONFIG_ITEMS[@]}"; do
-    if [ -e "$DOTFILES_DIR/.config/$item" ]; then
-        link_file "$DOTFILES_DIR/.config/$item" "$HOME/.config/$item"
+    # Qt/Kvantum solo si KDE Plasma o Kvantum están presentes (evita romper apps Qt en GNOME)
+    if pgrep -x plasmashell > /dev/null 2>&1 || command -v kvantummanager &>/dev/null; then
+        CONFIG_ITEMS+=(environment.d)
     fi
-done
 
-# Enlaces de compatibilidad para Ubuntu / Debian
-mkdir -p "$HOME/.local/bin"
-if command -v batcat &>/dev/null && ! command -v bat &>/dev/null; then
-    ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
-    print_info "Compatibilidad Ubuntu: ~/.local/bin/bat -> $(command -v batcat)"
-fi
-if command -v fdfind &>/dev/null && ! command -v fd &>/dev/null; then
-    ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
-    print_info "Compatibilidad Ubuntu: ~/.local/bin/fd -> $(command -v fdfind)"
-fi
+    # GTK / Rofi (si están presentes)
+    if [ -d "$HOME/.config/gtk-3.0" ] || command -v rofi &>/dev/null; then
+        CONFIG_ITEMS+=(gtk-3.0 gtk-4.0 rofi)
+    fi
+
+    for item in "${CONFIG_ITEMS[@]}"; do
+        if [ -e "$DOTFILES_DIR/.config/$item" ]; then
+            link_file "$DOTFILES_DIR/.config/$item" "$HOME/.config/$item"
+        fi
+    done
+
+    # Enlaces de compatibilidad para Ubuntu / Debian
+    mkdir -p "$HOME/.local/bin"
+    if command -v batcat &>/dev/null && ! command -v bat &>/dev/null; then
+        ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+        print_info "Compatibilidad Ubuntu: ~/.local/bin/bat -> $(command -v batcat)"
+    fi
+    if command -v fdfind &>/dev/null && ! command -v fd &>/dev/null; then
+        ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
+        print_info "Compatibilidad Ubuntu: ~/.local/bin/fd -> $(command -v fdfind)"
+    fi
+}
+
+link_config_items
 
 # ============================================================
 # FASE 2: CONFIGURAR PERMISOS Y SERVICIOS
@@ -247,11 +255,17 @@ print_header "FASE 3: Configuración Adicional (Opcional)"
 
 if ask_yes_no "¿Deseas instalar los programas recomendados para Ubuntu (Fullstack, IA, DevOps)?"; then
     if [ -f "$DOTFILES_DIR/scripts/install-programs.sh" ]; then
-        bash "$DOTFILES_DIR/scripts/install-programs.sh"
+        if [ "$AUTO_YES" = true ]; then
+            bash "$DOTFILES_DIR/scripts/install-programs.sh" --yes
+        else
+            bash "$DOTFILES_DIR/scripts/install-programs.sh"
+        fi
+        # Re-enlazar ~/.config para herramientas recién instaladas
+        link_config_items
     fi
 fi
 
-if ask_yes_no "¿Deseas instalar y configurar Git globalmente?"; then
+if [ "$AUTO_YES" = false ] && ask_yes_no "¿Deseas instalar y configurar Git globalmente?"; then
     if [ -f "$DOTFILES_DIR/bin/dotfiles" ]; then
         "$DOTFILES_DIR/bin/dotfiles" git
     fi

@@ -281,16 +281,13 @@ install_jdownloader() {
     fi
 }
 
-# Antigravity CLI (agy)
+# Antigravity (CLI / IDE)
 install_antigravity() {
     if is_installed antigravity || is_installed agy; then
         info "Antigravity ya está instalado."
         return 0
     fi
-    log "Verificando Antigravity CLI (agy)..."
-    if is_installed npm; then
-        sudo npm install -g @google/antigravity 2>/dev/null || npm install -g @google/antigravity 2>/dev/null || true
-    fi
+    info "Antigravity se instala desde su sitio oficial: https://antigravity.google"
 }
 
 # Kiro (Entorno / terminal con IA)
@@ -299,13 +296,31 @@ install_kiro() {
         info "Kiro ya está instalado."
         return 0
     fi
-    log "Verificando Kiro..."
-    if is_installed snap; then
-        sudo snap install kiro --classic 2>/dev/null || true
+    info "Kiro se instala desde su sitio oficial (.deb o AppImage): https://kiro.dev"
+}
+
+# Nerd Font (MesloLGS Nerd Font Mono para Kitty, Starship y lsd)
+install_nerd_font() {
+    local fonts_dir="$HOME/.local/share/fonts/MesloLGSNF"
+    if [ -d "$fonts_dir" ] && [ -n "$(ls -A "$fonts_dir" 2>/dev/null)" ]; then
+        info "MesloLGS Nerd Font ya está instalada."
+        return 0
     fi
-    if ! is_installed kiro; then
-        info "Kiro se puede instalar descargando el paquete oficial (.deb o AppImage) desde su sitio web."
-    fi
+    log "Instalando MesloLGS Nerd Font..."
+    mkdir -p "$fonts_dir"
+    local base_url="https://github.com/romkatv/powerlevel10k-media/raw/master"
+    local fonts=(
+        "MesloLGS%20NF%20Regular.ttf"
+        "MesloLGS%20NF%20Bold.ttf"
+        "MesloLGS%20NF%20Italic.ttf"
+        "MesloLGS%20NF%20Bold%20Italic.ttf"
+    )
+    for f in "${fonts[@]}"; do
+        local out="${f//%20/ }"
+        curl -fsSL "$base_url/$f" -o "$fonts_dir/$out" 2>/dev/null || warn "No se pudo descargar $out"
+    done
+    command -v fc-cache >/dev/null 2>&1 && fc-cache -f "$fonts_dir" 2>/dev/null || true
+    info "MesloLGS Nerd Font instalada en $fonts_dir"
 }
 
 # Lunacy (Snap)
@@ -348,6 +363,13 @@ setup_ubuntu_symlinks() {
 # Función principal
 # ==============================================================================
 main() {
+    local auto_yes=false
+    for arg in "$@"; do
+        case "$arg" in
+            -y|--yes) auto_yes=true ;;
+        esac
+    done
+
     header "🚀 Pipe's Dotfiles — Instalador de Programas (Ubuntu)"
 
     verify_ubuntu
@@ -360,11 +382,13 @@ main() {
     echo -e "  • ${BOLD}Multimedia & Periféricos:${NC} qBittorrent, OBS Studio, Joplin, JDownloader 2, Piper + Solaar (Logitech), GSmartControl (Discos), FFmpeg, VLC, yt-dlp, EasyEffects, Cava, Feh, Kate, Lunacy..."
     echo ""
 
-    read -rp "$(echo -e "${YELLOW}?${NC} ¿Deseas iniciar la instalación en Ubuntu? [S/n]: ")" answer
-    answer="${answer:-s}"
-    if [[ ! "$answer" =~ ^[Ss]$ ]]; then
-        info "Instalación cancelada."
-        exit 0
+    if [[ "$auto_yes" != true ]]; then
+        read -rp "$(echo -e "${YELLOW}?${NC} ¿Deseas iniciar la instalación en Ubuntu? [S/n]: ")" answer
+        answer="${answer:-s}"
+        if [[ ! "$answer" =~ ^[Ss]$ ]]; then
+            info "Instalación cancelada."
+            exit 0
+        fi
     fi
 
     # Actualizar repositorios APT
@@ -413,6 +437,7 @@ main() {
     # Instaladores especializados y TUIs
     header "Instalando Herramientas Especializadas y TUIs"
     setup_ubuntu_symlinks
+    install_nerd_font
     install_starship
     install_zed
     install_lazygit

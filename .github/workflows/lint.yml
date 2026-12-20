@@ -17,7 +17,7 @@ jobs:
       - name: Run ShellCheck
         run: |
           echo "Scanning shell scripts..."
-          find . -type f \( -name "*.sh" -o -path "*/scripts/*" \) \
+          find . -type f \( -name "*.sh" -o -path "*/scripts/*" -o -path "./bin/*" \) \
             ! -path "*/.git/*" \
             -exec file {} + | grep -i "shell script" | cut -d: -f1 | \
             xargs -r shellcheck --severity=warning

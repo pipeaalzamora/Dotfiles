@@ -11,6 +11,9 @@ unset LC_ALL
 # Directorio de dotfiles: ubicación actual del repositorio.
 export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dotfiles}"
 
+# Configuración global de ripgrep
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+
 # Agregar bin de dotfiles al PATH
 export PATH="$DOTFILES_DIR/bin:$PATH"
 

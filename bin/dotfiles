@@ -78,8 +78,6 @@ case "$cmd" in
     update)
         if [[ -f "${SCRIPT_DIR}/scripts/update.sh" ]]; then
             "${SCRIPT_DIR}/scripts/update.sh" "$@"
-        elif [[ -f "${SCRIPT_DIR}/scripts/update-all" ]]; then
-            "${SCRIPT_DIR}/scripts/update-all" "$@"
         else
             log_error "Módulo de actualización no encontrado."
             exit 1

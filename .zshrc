@@ -4,6 +4,7 @@
 
 export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Dotfiles}"
 export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export PATH="$HOME/.local/bin:$DOTFILES_DIR/bin:$PATH"
 
 # Compatibilidad de nombres en Ubuntu, Debian, Arch y otras distribuciones.
@@ -244,8 +245,14 @@ fzf-cd() {
 
 fzf-git-branch() {
     local branch
-    branch=$(git branch -a | grep -v HEAD | sed 's/^..//' | fzf)
-    [ -n "$branch" ] && git checkout "$branch"
+    branch=$(git branch -a --format='%(refname:short)' 2>/dev/null | grep -v 'HEAD' | sort -u | fzf)
+    if [ -n "$branch" ]; then
+        if [[ "$branch" == origin/* ]]; then
+            git switch --track "$branch" 2>/dev/null || git checkout "${branch#origin/}"
+        else
+            git switch "$branch" 2>/dev/null || git checkout "$branch"
+        fi
+    fi
 }
 
 weather() {
@@ -308,9 +315,20 @@ y() {
 # ============================================================
 # NVM, Bun, fx y Kiro
 # ============================================================
+# NVM (lazy-load para acelerar el arranque de Zsh)
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    _load_nvm() {
+        unset -f nvm node npm npx pnpm
+        . "$NVM_DIR/nvm.sh"
+        [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+    }
+    nvm()  { _load_nvm; nvm "$@"; }
+    node() { _load_nvm; node "$@"; }
+    npm()  { _load_nvm; npm "$@"; }
+    npx()  { _load_nvm; npx "$@"; }
+    pnpm() { _load_nvm; pnpm "$@"; }
+fi
 
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 export BUN_INSTALL="$HOME/.bun"

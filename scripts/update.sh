@@ -70,4 +70,8 @@ if [[ -d "${DOTFILES_DIR}/.git" ]]; then
     git -C "${DOTFILES_DIR}" pull --ff-only || log_warn "No se pudo hacer pull rápido en ${DOTFILES_DIR}"
 fi
 
+# 6. Actualizar timestamp para el recordatorio en .zshrc
+mkdir -p "${HOME}/.cache"
+touch "${HOME}/.cache/last_update"
+
 log_info "Actualización completada."
