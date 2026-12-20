@@ -299,6 +299,44 @@ install_kiro() {
     info "Kiro se instala desde su sitio oficial (.deb o AppImage): https://kiro.dev"
 }
 
+# Temas Catppuccin Mocha para bat/delta y btop
+install_catppuccin_themes() {
+    # bat / delta
+    local bat_themes_dir="$HOME/.config/bat/themes"
+    local bat_theme_file="$bat_themes_dir/Catppuccin Mocha.tmTheme"
+    if [ ! -f "$bat_theme_file" ]; then
+        log "Descargando tema Catppuccin Mocha para bat/delta..."
+        mkdir -p "$bat_themes_dir"
+        if curl -fsSL "https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme" -o "$bat_theme_file" 2>/dev/null; then
+            if is_installed bat; then
+                bat cache --build >/dev/null 2>&1 || true
+            elif is_installed batcat; then
+                batcat cache --build >/dev/null 2>&1 || true
+            fi
+            info "Tema Catppuccin Mocha instalado para bat/delta."
+        else
+            warn "No se pudo descargar el tema Catppuccin Mocha para bat."
+        fi
+    else
+        info "Tema Catppuccin Mocha para bat ya existe."
+    fi
+
+    # btop
+    local btop_themes_dir="$HOME/.config/btop/themes"
+    local btop_theme_file="$btop_themes_dir/catppuccin_mocha.theme"
+    if [ ! -f "$btop_theme_file" ]; then
+        log "Descargando tema Catppuccin Mocha para btop..."
+        mkdir -p "$btop_themes_dir"
+        if curl -fsSL "https://github.com/catppuccin/btop/raw/main/themes/catppuccin_mocha.theme" -o "$btop_theme_file" 2>/dev/null; then
+            info "Tema Catppuccin Mocha instalado para btop."
+        else
+            warn "No se pudo descargar el tema Catppuccin Mocha para btop."
+        fi
+    else
+        info "Tema Catppuccin Mocha para btop ya existe."
+    fi
+}
+
 # Nerd Font (MesloLGS Nerd Font Mono para Kitty, Starship y lsd)
 install_nerd_font() {
     local fonts_dir="$HOME/.local/share/fonts/MesloLGSNF"
@@ -438,6 +476,7 @@ main() {
     header "Instalando Herramientas Especializadas y TUIs"
     setup_ubuntu_symlinks
     install_nerd_font
+    install_catppuccin_themes
     install_starship
     install_zed
     install_lazygit

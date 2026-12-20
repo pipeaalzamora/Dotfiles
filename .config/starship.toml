@@ -8,7 +8,7 @@ scan_timeout = 30
 
 # Formato del prompt
 format = """
-[╭─](bold blue)$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$java$docker_context
+[╭─](bold blue)$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$java$docker_context$kubernetes$cmd_duration
 [╰─](bold blue)$character"""
 
 # Carácter del prompt
@@ -19,7 +19,7 @@ vicmd_symbol = '[V](bold yellow)'
 
 # Usuario
 [username]
-style_user = 'bold orange'
+style_user = 'bold #fab387'
 style_root = 'bold red'
 format = '[$user]($style) '
 disabled = false
@@ -33,7 +33,7 @@ disabled = false
 
 # Directorio
 [directory]
-style = 'bold orange'
+style = 'bold #fab387'
 format = 'en [$path]($style)[$read_only]($read_only_style) '
 truncation_length = 3
 truncation_symbol = '…/'
@@ -41,7 +41,7 @@ read_only = ' 🔒'
 
 # Git branch
 [git_branch]
-symbol = ' '
+symbol = ' '
 style = 'bold cyan'
 format = 'en [$symbol$branch]($style) '
 
@@ -63,37 +63,37 @@ deleted = '✘${count}'
 
 # Python
 [python]
-symbol = ' '
+symbol = ' '
 style = 'bold green'
 format = 'con [${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)'
 
 # Node.js
 [nodejs]
-symbol = ' '
+symbol = ' '
 style = 'bold green'
 format = 'con [$symbol($version )]($style)'
 
 # Rust
 [rust]
-symbol = ' '
+symbol = ' '
 style = 'bold red'
 format = 'con [$symbol($version )]($style)'
 
 # Go
 [golang]
-symbol = ' '
+symbol = ' '
 style = 'bold cyan'
 format = 'con [$symbol($version )]($style)'
 
 # Java
 [java]
-symbol = ' '
+symbol = ' '
 style = 'bold red'
 format = 'con [$symbol($version )]($style)'
 
 # Docker
 [docker_context]
-symbol = ' '
+symbol = ' '
 style = 'bold blue'
 format = 'con [$symbol$context]($style) '
 

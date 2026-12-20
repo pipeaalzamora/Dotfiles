@@ -160,11 +160,6 @@ link_config_items() {
     # Directorio de temas / extensiones Zsh
     [ -d "$DOTFILES_DIR/.config/.zsh" ] && CONFIG_ITEMS+=(.zsh)
 
-    # Qt/Kvantum solo si KDE Plasma o Kvantum están presentes (evita romper apps Qt en GNOME)
-    if pgrep -x plasmashell > /dev/null 2>&1 || command -v kvantummanager &>/dev/null; then
-        CONFIG_ITEMS+=(environment.d)
-    fi
-
     # GTK / Rofi (si están presentes)
     if [ -d "$HOME/.config/gtk-3.0" ] || command -v rofi &>/dev/null; then
         CONFIG_ITEMS+=(gtk-3.0 gtk-4.0 rofi)

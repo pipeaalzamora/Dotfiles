@@ -3,7 +3,6 @@
 *.local
 !.local/
 !.local/**
-.config/kitty/current-theme.conf
 
 # Backups generados por el instalador
 dotfiles_backup_*/

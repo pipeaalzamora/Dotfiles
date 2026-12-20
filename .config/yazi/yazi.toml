@@ -30,5 +30,5 @@ open = [
 	{ run = 'xdg-open "$@"', desc = "Open", for = "unix" },
 ]
 reveal = [
-	{ run = 'dolphin "$1"', desc = "Reveal in Dolphin", for = "unix" },
+	{ run = 'xdg-open "$(dirname "$1")"', desc = "Reveal in file manager", for = "unix" },
 ]
